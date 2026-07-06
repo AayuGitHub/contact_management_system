@@ -1,0 +1,395 @@
+================================================================
+           CONTACT MANAGEMENT SYSTEM
+             Project Requirements Document
+================================================================
+
+OVERVIEW
+--------
+A growing company currently stores employee and client contact
+information in spreadsheets.
+
+As the company grows, searching and managing contacts has become
+slow and unreliable.
+
+The company wants a desktop console application that stores all
+contacts inside a SQLite database instead of JSON files.
+
+The application should allow employees to:
+  1. Add contacts
+  2. View contacts
+  3. Search contacts
+  4. Update contacts
+  5. Delete contacts
+  6. Filter contacts
+  7. Sort contacts
+  8. View statistics
+  9. Persist all data in a SQLite database
+
+The application must use Object-Oriented Programming and SQLite.
+
+
+----------------------------------------------------------------
+LEARNING GOAL
+----------------------------------------------------------------
+Unlike previous projects, you will not store Python objects
+directly.
+
+Instead, every operation must interact with a relational
+database.
+
+Example flow:
+
+    User
+      |
+      v
+    ContactManager
+      |
+      v
+    SQLite Query
+      |
+      v
+    Database
+      |
+      v
+    Result
+
+
+================================================================
+FUNCTIONAL REQUIREMENTS - MAIN MENU
+================================================================
+
+    =====================================
+         Contact Management System
+    =====================================
+    1. Add Contact
+    2. View All Contacts
+    3. Search Contact
+    4. Update Contact
+    5. Delete Contact
+    6. Filter Contacts
+    7. Sort Contacts
+    8. Contact Statistics
+    9. Exit
+
+
+----------------------------------------------------------------
+CONTACT INFORMATION
+----------------------------------------------------------------
+Each contact should contain:
+  - Contact ID
+  - First Name
+  - Last Name
+  - Phone Number
+  - Email
+  - Company
+  - Job Title
+  - City
+  - Date Created
+
+Example:
+    Contact ID : C101
+    First Name : Aayush
+    Last Name  : Thakkar
+    Phone      : 9876543210
+    Email      : aayush@email.com
+    Company    : MultiQoS
+    Job Title  : AI Engineer
+    City       : Ahmedabad
+    Created    : 05-07-2026
+
+
+----------------------------------------------------------------
+SQLITE DATABASE
+----------------------------------------------------------------
+Database Name:
+    contacts.db
+
+Table:
+    contacts
+
+Columns:
+  - contact_id
+  - first_name
+  - last_name
+  - phone
+  - email
+  - company
+  - job_title
+  - city
+  - created_at
+
+
+================================================================
+FEATURE SPECIFICATIONS
+================================================================
+
+FEATURE 1 - ADD CONTACT
+----------------------------------------------------------------
+User enters:
+  - First Name
+  - Last Name
+  - Phone
+  - Email
+  - Company
+  - Job Title
+  - City
+
+Contact ID is generated automatically.
+Record is inserted directly into SQLite.
+
+
+FEATURE 2 - VIEW CONTACTS
+----------------------------------------------------------------
+Retrieve all contacts from SQLite.
+
+Display them neatly.
+
+Example display format:
+    ------------------------------------
+    Contact ID :
+    Name       :
+    Phone      :
+    Email      :
+    Company    :
+    City       :
+    ------------------------------------
+
+
+FEATURE 3 - SEARCH CONTACT
+----------------------------------------------------------------
+Allow searching by:
+  - Contact ID
+  - First Name
+  - Last Name
+  - Phone Number
+  - Email
+
+Use SQL queries to search.
+
+
+FEATURE 4 - UPDATE CONTACT
+----------------------------------------------------------------
+Allowed to update:
+  - First Name
+  - Last Name
+  - Phone
+  - Email
+  - Company
+  - Job Title
+  - City
+
+NOT allowed to update:
+  - Contact ID
+  - Created Date
+
+
+FEATURE 5 - DELETE CONTACT
+----------------------------------------------------------------
+Delete using Contact ID.
+
+Ask for confirmation before deleting.
+
+Example:
+    Delete Contact?
+    (Y/N)
+
+
+FEATURE 6 - FILTER CONTACTS
+----------------------------------------------------------------
+Allow filtering by:
+  - Company
+  - City
+  - Job Title
+
+Example:
+    Show all contacts from Ahmedabad
+    Show all contacts at MultiQoS
+    Show all contacts with Job Title: AI Engineer
+
+
+FEATURE 7 - SORT CONTACTS
+----------------------------------------------------------------
+Allow sorting by:
+  - First Name
+  - Last Name
+  - Company
+  - Date Created
+
+Direction:
+  - Ascending
+  - Descending
+
+
+FEATURE 8 - CONTACT STATISTICS
+----------------------------------------------------------------
+Display:
+  - Total Contacts
+  - Unique Companies
+  - Unique Cities
+  - Newest Contact
+  - Oldest Contact
+
+Example:
+    Total Contacts : 128
+    Companies      : 17
+    Cities         : 6
+    Newest         : John
+    Oldest         : Alice
+
+
+FEATURE 9 - SAVE DATA
+----------------------------------------------------------------
+No JSON files.
+
+Everything is already saved inside SQLite after every operation.
+
+No manual save step is needed.
+
+
+================================================================
+VALIDATION RULES
+================================================================
+
+NAMES
+----------------------------------------------------------------
+  - First Name cannot be empty.
+  - Last Name cannot be empty.
+
+PHONE
+----------------------------------------------------------------
+  - Digits only.
+  - Exactly 10 digits.
+  - Must be unique.
+
+EMAIL
+----------------------------------------------------------------
+  - Cannot be empty.
+  - Must be unique.
+
+COMPANY
+----------------------------------------------------------------
+  - Cannot be empty.
+
+CITY
+----------------------------------------------------------------
+  - Cannot be empty.
+
+
+================================================================
+SUGGESTED FOLDER STRUCTURE
+================================================================
+
+    contact_management_system/
+    |-- main.py
+    |-- Contact.py
+    |-- ContactManager.py
+    |-- Database.py
+    |-- contacts.db
+
+
+================================================================
+SUGGESTED DATABASE SCHEMA
+================================================================
+
+Table Name:
+    contacts
+
+Columns:
+    contact_id   TEXT  PRIMARY KEY
+    first_name   TEXT
+    last_name    TEXT
+    phone        TEXT  UNIQUE
+    email        TEXT  UNIQUE
+    company      TEXT
+    job_title    TEXT
+    city         TEXT
+    created_at   TEXT
+
+
+================================================================
+DELIVERABLES
+================================================================
+    [ ] Contact Management  (add, view, search, update, delete)
+    [ ] SQLite Integration
+    [ ] Database Table Creation
+    [ ] CRUD using SQL
+    [ ] Searching
+    [ ] Filtering
+    [ ] Sorting
+    [ ] Statistics
+    [ ] Clean OOP Design
+    [ ] Input Validation
+
+
+================================================================
+DESIGN CONSTRAINTS
+================================================================
+  - main.py should handle only user interaction.
+  - Contact should represent a single contact entity.
+  - Database should manage the SQLite connection and table
+    creation.
+  - ContactManager should contain all business logic and SQL
+    operations.
+  - Never use JSON in this project.
+  - Keep SQL statements organized and readable.
+  - Use parameterized SQL queries (?) to prevent SQL injection.
+  - Close the database connection gracefully when the
+    application exits.
+  - Use type hints and meaningful docstrings.
+  - Keep each method focused on a single responsibility.
+
+
+================================================================
+MENTOR CHALLENGE (NO HINTS)
+================================================================
+Before writing any code, answer these questions:
+
+  1.  How many classes will you create?
+  2.  What is the responsibility of each class?
+  3.  Which class should manage the SQLite connection?
+  4.  Which class should execute SQL queries?
+  5.  Which class should represent a contact?
+  6.  How will you create the database if it doesn't already
+      exist?
+  7.  What SQL statements will be needed for CRUD operations?
+  8.  How will you prevent duplicate phone numbers and emails?
+  9.  How will filtering and sorting be implemented using SQL?
+  10. How will you ensure the database connection is closed
+      safely?
+
+
+================================================================
+LEARNING OUTCOMES
+================================================================
+By completing this project, you will learn:
+  - SQLite fundamentals
+  - Relational database design
+  - Table creation
+  - SQL CRUD operations
+  - Parameterized SQL queries
+  - Database connections
+  - Query optimization basics
+  - Replacing JSON with persistent relational storage
+  - Building applications backed by a real database
+
+
+================================================================
+MENTOR RULE
+================================================================
+This project is different from all your previous ones.
+
+Do NOT think in terms of Python lists.
+
+Think in terms of SQL.
+
+Instead of asking:
+    "How do I search this list?"
+
+Start asking:
+    "What SQL query returns the data I need?"
+
+That mindset shift is the biggest objective of this project.
+
+================================================================
+                       END OF DOCUMENT
+================================================================
