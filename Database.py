@@ -1,5 +1,4 @@
 import sqlite3
-from datetime import datetime
 
 class Database:
 
@@ -16,7 +15,7 @@ class Database:
                 first_name  TEXT     NOT NULL,   
                 last_name   TEXT     NOT NULL,
                 phone       TEXT     UNIQUE NOT NULL,
-                email       TEXT     UNIQUE_NOT_NULL,
+                email       TEXT     UNIQUE NOT NULL,
                 company     TEXT     NOT NULL,
                 job_title   TEXT     NOT NULL,
                 city        TEXT     NOT NULL,
